@@ -1,0 +1,102 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/c/Users/dell/OneDrive/Documents/VS/chanariin batalgaa ba turshilt/lab14/starter/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/dell/OneDrive/Documents/VS/chanariin batalgaa ba turshilt/lab14/starter/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 32 items
+
+tests_ai_code_only/test_validators_code_only.py::test_email_valid_normal[user@example.com] PASSED [  3%]
+tests_ai_code_only/test_validators_code_only.py::test_email_valid_normal[a@b.co] PASSED [  6%]
+tests_ai_code_only/test_validators_code_only.py::test_email_valid_normal[first.last@mail.example.org] PASSED [  9%]
+tests_ai_code_only/test_validators_code_only.py::test_email_valid_normal[user123@sub.domain.mn] PASSED [ 12%]
+tests_ai_code_only/test_validators_code_only.py::test_email_valid_normal[x@y.z] PASSED [ 15%]
+tests_ai_code_only/test_validators_code_only.py::test_email_boundary_minimal_valid PASSED [ 18%]
+tests_ai_code_only/test_validators_code_only.py::test_email_boundary_dot_right_after_at PASSED [ 21%]
+tests_ai_code_only/test_validators_code_only.py::test_email_boundary_test_com_lookalike_domain PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_email_boundary_test_com_uppercase FAILED [ 28%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_no_at PASSED [ 31%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_empty_string PASSED [ 34%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_multiple_at FAILED [ 37%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_no_dot_in_domain FAILED [ 40%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_dot_only_before_at FAILED [ 43%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_empty_local_part FAILED [ 46%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_test_com_domain PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_email_negative_only_at FAILED [ 53%]
+tests_ai_code_only/test_validators_code_only.py::test_password_weak_normal PASSED [ 56%]
+tests_ai_code_only/test_validators_code_only.py::test_password_medium_only_letters PASSED [ 59%]
+tests_ai_code_only/test_validators_code_only.py::test_password_medium_only_digits PASSED [ 62%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strong_normal PASSED [ 65%]
+tests_ai_code_only/test_validators_code_only.py::test_password_boundary_length_7_is_weak PASSED [ 68%]
+tests_ai_code_only/test_validators_code_only.py::test_password_boundary_length_8_is_not_weak PASSED [ 71%]
+tests_ai_code_only/test_validators_code_only.py::test_password_boundary_length_7_digits_only_is_weak PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_password_boundary_length_7_letters_only_is_weak PASSED [ 78%]
+tests_ai_code_only/test_validators_code_only.py::test_password_boundary_empty_string PASSED [ 81%]
+tests_ai_code_only/test_validators_code_only.py::test_password_boundary_one_digit_one_letter_at_length_8 PASSED [ 84%]
+tests_ai_code_only/test_validators_code_only.py::test_password_negative_only_symbols_long PASSED [ 87%]
+tests_ai_code_only/test_validators_code_only.py::test_password_negative_symbols_with_digit_only PASSED [ 90%]
+tests_ai_code_only/test_validators_code_only.py::test_password_negative_symbols_with_letter_only PASSED [ 93%]
+tests_ai_code_only/test_validators_code_only.py::test_password_negative_whitespace_only_long PASSED [ 96%]
+tests_ai_code_only/test_validators_code_only.py::test_password_negative_short_but_has_digit_and_letter PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_email_boundary_test_com_uppercase ____________________
+
+    def test_email_boundary_test_com_uppercase():
+        # test.com домэйн том жижиг үсгээр бичигдсэн ч татгалзах ёстой
+>       assert is_valid_email("user@TEST.COM") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@TEST.COM')
+
+tests_ai_code_only/test_validators_code_only.py:43: AssertionError
+_______________________ test_email_negative_multiple_at ________________________
+
+    def test_email_negative_multiple_at():
+        # Спецификац 1: '@' яг нэг байх ёстой
+>       assert is_valid_email("a@@b.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.com')
+
+tests_ai_code_only/test_validators_code_only.py:60: AssertionError
+_____________________ test_email_negative_no_dot_in_domain _____________________
+
+    def test_email_negative_no_dot_in_domain():
+        # Спецификац 2: домэйнд дор хаяж нэг '.' байх ёстой
+>       assert is_valid_email("user@example") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@example')
+
+tests_ai_code_only/test_validators_code_only.py:66: AssertionError
+____________________ test_email_negative_dot_only_before_at ____________________
+
+    def test_email_negative_dot_only_before_at():
+        # '.' нь зөвхөн '@'-ийн өмнө байгаа тул домэйнд '.' байхгүй
+>       assert is_valid_email("first.last@example") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@example')
+
+tests_ai_code_only/test_validators_code_only.py:72: AssertionError
+_____________________ test_email_negative_empty_local_part _____________________
+
+    def test_email_negative_empty_local_part():
+        # Спецификац 3: '@'-ийн өмнөх хэсэг хоосон биш байх ёстой
+>       assert is_valid_email("@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai_code_only/test_validators_code_only.py:77: AssertionError
+_________________________ test_email_negative_only_at __________________________
+
+    def test_email_negative_only_at():
+>       assert is_valid_email("@") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@')
+
+tests_ai_code_only/test_validators_code_only.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_boundary_test_com_uppercase
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_negative_multiple_at
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_negative_no_dot_in_domain
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_negative_dot_only_before_at
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_negative_empty_local_part
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_negative_only_at
+======================== 6 failed, 26 passed in 10.67s =========================
